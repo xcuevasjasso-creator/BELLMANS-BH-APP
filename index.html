@@ -1,11 +1,9 @@
 <!DOCTYPE html>
 <html>
-
-<html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JSFiddle cjf69tuw</title>
+  <title>Costa Palmas dashboard: Login, profiles, and views</title>
 
   <style>
     html, body {
@@ -196,7 +194,7 @@ button.bg-rose-600 { animation: softPulse 2.5s infinite; }
 
     <!-- CONTENEDOR PRINCIPAL -->
     <div id="appContainer" class="flex flex-col h-full w-full bg-slate-950 text-slate-100 relative overflow-hidden">
-        
+
         <!-- ENCABEZADO UNIFICADO -->
         <header id="appHeader" class="glass-panel text-white p-3.5 shadow-xl shrink-0 z-30 border-b border-slate-800/85">
             <div class="flex justify-between items-center max-w-4xl mx-auto w-full">
@@ -222,16 +220,15 @@ button.bg-rose-600 { animation: softPulse 2.5s infinite; }
 
         <!-- CONTENIDO PRINCIPAL (3 VISTAS) -->
         <main class="flex-1 overflow-y-auto relative flex flex-col no-scrollbar w-full max-w-4xl mx-auto">
-            
-            <!-- VISTA 1: DIRECTORIO DE RESIDENTES -->
+
+            <!-- VISTA 1: DIRECTORIO DE RESIDENTES Y OUTLETS -->
             <div id="view-directory" class="flex flex-col w-full pb-24">
-                <!-- Barra de Búsqueda Flotante Inteligente con X Ampliada -->
                 <div class="sticky top-0 z-20 bg-slate-950/85 backdrop-blur-xl px-4 pt-3 pb-3 space-y-2.5 border-b border-slate-900/80 shadow-lg transition-all">
                     <div class="relative flex items-center w-full">
                         <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400 pointer-events-none">
                             <i class="fa-solid fa-magnifying-glass"></i>
                         </span>
-                        <input type="text" id="searchInput" placeholder="Buscar por nombre, villa, zona o Folio Opera..." 
+                        <input type="text" id="searchInput" placeholder="Buscar por nombre, villa, zona o Folio Opera..."
                             class="w-full pl-10 pr-12 py-2.5 glass-panel border border-slate-800 rounded-2xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 shadow-inner text-white placeholder-slate-500 transition-all block"
                             oninput="filterDirectory()">
                         <button id="clearSearchBtn" onclick="clearSearch()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white hidden p-2 transition-colors z-10 flex items-center justify-center" title="Borrar búsqueda">
@@ -239,7 +236,6 @@ button.bg-rose-600 { animation: softPulse 2.5s infinite; }
                         </button>
                     </div>
 
-                    <!-- Controles: Filtros Dinámicos + Alternador de Vista -->
                     <div class="flex items-center justify-between gap-2">
                         <div id="zoneFiltersContainer" class="flex gap-2 overflow-x-auto no-scrollbar pb-1 text-xs flex-1">
                             <button class="px-3.5 py-1.5 rounded-full font-medium bg-blue-600 text-white shrink-0 shadow-md shadow-blue-600/20">Todas</button>
@@ -251,7 +247,6 @@ button.bg-rose-600 { animation: softPulse 2.5s infinite; }
                     </div>
                 </div>
 
-                <!-- Lista de Residentes -->
                 <div id="residentList" class="grid grid-cols-2 gap-3 p-4">
                     <div class="col-span-2 grid grid-cols-2 gap-3">
                         <div class="skeleton-loader h-44 rounded-2xl"></div>
@@ -319,7 +314,7 @@ button.bg-rose-600 { animation: softPulse 2.5s infinite; }
             <div id="view-map-svg" class="hidden px-2 pt-2 flex flex-col items-center justify-start pb-32 w-full">
                 <div class="w-full max-w-xl flex flex-col items-center">
                     <div class="map-container w-full overflow-hidden relative rounded-2xl glass-panel p-2">
-                        <img id="mapImage" src="https://lh3.googleusercontent.com/d/18ATCCK_U9Gm-XyPkiipc7wgZeStHkQs0=w1600" 
+                        <img id="mapImage" src="https://lh3.googleusercontent.com/d/18ATCCK_U9Gm-XyPkiipc7wgZeStHkQs0=w1600"
                              alt="Mapa Satelital Costa Palmas" class="w-full h-auto block object-contain select-none pointer-events-none rounded-xl"
                              onerror="this.onerror=null; this.src='https://placehold.co/1000x1000/0f172a/38bdf8?text=Costa+Palmas+Mapa';">
 
@@ -411,7 +406,7 @@ button.bg-rose-600 { animation: softPulse 2.5s infinite; }
         </div>
     </div>
 
-    <!-- MODAL DE DETALLE DE RESIDENTE -->
+    <!-- MODAL DE DETALLE (RESIDENTE / OUTLET) -->
     <div id="detailModal" class="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 hidden flex items-end justify-center" onclick="if(event.target === this) closeModal()">
         <div id="modalContentBox" class="glass-panel text-white w-full max-w-lg rounded-t-3xl p-4 sm:p-5 flex flex-col gap-3 max-h-[85vh] overflow-y-auto no-scrollbar border-t border-slate-700 shadow-2xl">
             <div class="w-10 h-1 bg-slate-600 rounded-full mx-auto"></div>
@@ -427,7 +422,8 @@ button.bg-rose-600 { animation: softPulse 2.5s infinite; }
             </div>
 
             <div class="border-t border-slate-800 pt-2.5 flex flex-col gap-2 text-xs">
-                <div class="flex items-center justify-between bg-blue-950/30 border border-blue-800/50 p-2.5 rounded-2xl">
+                <!-- Bloque Residente: Folio Opera -->
+                <div id="modalOperaBox" class="flex items-center justify-between bg-blue-950/30 border border-blue-800/50 p-2.5 rounded-2xl">
                     <div class="flex items-center gap-2">
                         <i class="fa-solid fa-hotel text-blue-400"></i>
                         <span class="text-[10px] font-bold text-blue-300">Folio Opera (Four Seasons):</span>
@@ -435,15 +431,28 @@ button.bg-rose-600 { animation: softPulse 2.5s infinite; }
                     <span id="modalOpera" class="font-mono font-bold text-blue-200 bg-blue-900/40 px-2.5 py-0.5 rounded-lg border border-blue-700/40">N/D</span>
                 </div>
 
+                <!-- Bloque Outlet: Horario de Servicio -->
+                <div id="modalOutletScheduleBox" class="hidden flex-col gap-1.5 bg-amber-950/25 border border-amber-500/30 p-3 rounded-2xl">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-bold text-amber-300 uppercase tracking-wider flex items-center gap-1.5">
+                            <i class="fa-regular fa-clock"></i> Horario de Servicio
+                        </span>
+                        <span id="modalOutletRadio" class="text-[10px] font-mono text-blue-300 bg-slate-900/80 px-2 py-0.5 rounded-lg border border-slate-700 hidden"></span>
+                    </div>
+                    <p id="modalOutletPrimary" class="text-xs font-bold text-white"></p>
+                    <p id="modalOutletRules" class="text-[11px] text-slate-300"></p>
+                    <p id="modalOutletNotes" class="text-[10px] text-amber-200/80 italic"></p>
+                </div>
+
                 <div class="flex items-start gap-2.5 bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
                     <i class="fa-solid fa-building text-blue-400 mt-0.5"></i>
                     <div>
-                        <span class="text-[10px] font-bold text-slate-400 block uppercase tracking-wider">ZONA / TIPO DE MIEMBRO</span>
+                        <span class="text-[10px] font-bold text-slate-400 block uppercase tracking-wider">ZONA / TIPO</span>
                         <p id="modalZone" class="text-slate-200 font-medium"></p>
                     </div>
                 </div>
 
-                <div class="flex items-start gap-2.5 bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
+                <div id="modalTransportBox" class="flex items-start gap-2.5 bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
                     <i class="fa-solid fa-golf-ball-tee text-blue-400 mt-0.5"></i>
                     <div>
                         <span class="text-[10px] font-bold text-slate-400 block uppercase tracking-wider">TRANSPORTE</span>
@@ -451,7 +460,7 @@ button.bg-rose-600 { animation: softPulse 2.5s infinite; }
                     </div>
                 </div>
 
-                <div class="flex items-start gap-2.5 bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
+                <div id="modalBellmanBox" class="flex items-start gap-2.5 bg-slate-900/80 p-3 rounded-2xl border border-slate-800">
                     <i class="fa-solid fa-bell-concierge text-blue-400 mt-0.5"></i>
                     <div>
                         <span class="text-[10px] font-bold text-slate-400 block uppercase tracking-wider">NOTAS PARA BELLMAN</span>
@@ -482,7 +491,7 @@ button.bg-rose-600 { animation: softPulse 2.5s infinite; }
         </div>
     </div>
 
-    <!-- MODAL LIGHTBOX PARA FOTO A PANTALLA COMPLETA -->
+    <!-- MODAL LIGHTBOX -->
     <div id="lightboxModal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-lg hidden flex-col items-center justify-center p-4" onclick="closeLightbox()">
         <button onclick="closeLightbox()" class="absolute top-5 right-5 text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-700 w-10 h-10 rounded-full flex items-center justify-center text-xl shadow-lg transition">
             <i class="fa-solid fa-xmark"></i>
@@ -599,21 +608,55 @@ button.bg-rose-600 { animation: softPulse 2.5s infinite; }
 </html>
 
   <script>
-    const SHEET_MEMBERS_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR_OhdIaJSzCgeEsYLDNBEtSRREK0oIa1Au8hX44vUp7At94uczbyWOT7NsIt5pHxs0ciVTDAoIbY9V/pub?gid=0&single=true&output=csv";
-const SHEET_COORD_URL   = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR_OhdIaJSzCgeEsYLDNBEtSRREK0oIa1Au8hX44vUp7At94uczbyWOT7NsIt5pHxs0ciVTDAoIbY9V/pub?gid=796440013&single=true&output=csv";
-const SHEET_ORIGIN_URL  = "https://docs.google.com/spreadsheets/d/1vqHG6PWAUPcY5dSpV29Mk47iQfEnm36QY7k7fobL0wI/export?format=csv&gid=1281819744";
-const SHEET_CONFIG_URL  = "https://docs.google.com/spreadsheets/d/1vqHG6PWAUPcY5dSpV29Mk47iQfEnm36QY7k7fobL0wI/export?format=csv&gid=1458002197";
+    const SHEET_MEMBERS_URL  = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR_OhdIaJSzCgeEsYLDNBEtSRREK0oIa1Au8hX44vUp7At94uczbyWOT7NsIt5pHxs0ciVTDAoIbY9V/pub?gid=0&single=true&output=csv";
+const SHEET_COORD_URL    = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR_OhdIaJSzCgeEsYLDNBEtSRREK0oIa1Au8hX44vUp7At94uczbyWOT7NsIt5pHxs0ciVTDAoIbY9V/pub?gid=796440013&single=true&output=csv";
+const SHEET_ORIGIN_URL   = "https://docs.google.com/spreadsheets/d/1vqHG6PWAUPcY5dSpV29Mk47iQfEnm36QY7k7fobL0wI/export?format=csv&gid=1281819744";
+const SHEET_CONFIG_URL   = "https://docs.google.com/spreadsheets/d/1vqHG6PWAUPcY5dSpV29Mk47iQfEnm36QY7k7fobL0wI/export?format=csv&gid=1458002197";
+const SHEET_OUTLETS_URL  = "https://docs.google.com/spreadsheets/d/1vqHG6PWAUPcY5dSpV29Mk47iQfEnm36QY7k7fobL0wI/export?format=csv&gid=2128146780";
 
 let membersList = [];
+let outletsList = [];
 let originDictionary = {};
 let leafletMap = null;
 let mapMarkersMap = {};
 let activeZoneFilter = 'all';
 let isCompactView = false;
 
-// Variables globales para transportación y filtros
 let cachedPdfItems = [];
 let activeTransportFilter = 'ALL';
+
+const OUTLET_SCHEDULE_FALLBACK = {
+    "MOZZA": {
+        primary: "Cena diaria: 5:30 pm – 10:30 pm",
+        rules: "Última reserva 9:00 pm · Cocina 9:30 pm · Bar 10:30 pm · Sin walk-ins (requiere reserva)",
+        notes: "Sujeto a temporada. RSVP: mozza.rsvp@costapalmas.com"
+    },
+    "DELPHINE": {
+        primary: "Mié–Dom: 12:00 pm – 6:00 pm",
+        rules: "Última reserva 4:30 pm · Cocina 5:00 pm · Bar 5:30 pm",
+        notes: "Sujeto a clima y temporada. RSVP: delphine@costapalmas.com"
+    },
+    "LUCHALIBRE": {
+        primary: "Desayuno 8:00–11:00 am · Comida 11:00 am–6:00 pm · Bebidas 8:00 am–6:00 pm",
+        rules: "Hoyos 7 y 14 (Golf)",
+        notes: "Sujeto a clima y temporada"
+    },
+    "BEACHHOUSE": {
+        primary: "Desayuno 7:00–11:00 am · Comida 12:00–5:00 pm · Cena 6:00–10:30 pm",
+        rules: "Nota interna: desayuno listado también como 7:00–11:30 am en ficha descriptiva",
+        notes: "Sujeto a clima y temporada"
+    },
+    "JIMMYS": {
+        primary: "Bebidas 8:00 am–6:00 pm · Comida 11:00 am–5:00 pm",
+        rules: "Soda fountain y lounge",
+        notes: "Sujeto a clima y temporada"
+    },
+    "BOUCHIES": {
+        primary: "Desayuno 6:00–11:00 am · Comida 11:00 am–5:00 pm · Bebidas 6:00 am–6:00 pm",
+        rules: "Área de Golf / Social Putting Green",
+        notes: "Sujeto a clima y temporada"
+    }
+};
 
 function normalizeString(str) {
     if (!str) return '';
@@ -665,7 +708,7 @@ async function handleAuth() {
     authBtn.disabled = true;
 
     const localUsers = {
-        "xasharitl": "123456", "GM": "123456", "mayel": "123456", "francisco": "123456", "esteban": "123456", "fernando": "123456",
+        "xasharitl": "123456", "gm": "123456", "mayel": "123456", "francisco": "123456", "esteban": "123456", "fernando": "123456",
         "ignacio": "123456", "mozza": "123456", "delphine": "123456", "danielc": "123456",
         "juanc": "123456", "josel": "123456", "ulises": "123456", "diego": "123456", "dorman": "123456"
     };
@@ -797,6 +840,21 @@ async function loadSheetData() {
         if (!resMembers.ok) throw new Error("Error miembros");
         parseCSV(await resMembers.text(), coordsDictionary);
 
+        try {
+            const resOutlets = await fetch(`${SHEET_OUTLETS_URL}&t=${Date.now()}`, { cache: "no-store" });
+            if (resOutlets.ok) {
+                outletsList = parseOutletsCSV(await resOutlets.text(), coordsDictionary);
+                const outletNames = new Set(outletsList.map(o => cleanKey(o.name)));
+                membersList = membersList.filter(m => {
+                    const isOutletZone = (m.zone || '').trim().toLowerCase() === 'outlet';
+                    return !(isOutletZone && outletNames.has(cleanKey(m.name)));
+                });
+                membersList = [...membersList, ...outletsList];
+                buildDynamicFilters(membersList);
+                applyFilters();
+            }
+        } catch(e) {}
+
         const now = new Date();
         const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         if (syncEl) syncEl.innerText = `Sincronizado (${timeString})`;
@@ -807,6 +865,54 @@ async function loadSheetData() {
         if (syncEl) syncEl.innerText = `Error de conexión`;
         if (syncDot) syncDot.className = "w-2 h-2 rounded-full bg-rose-500 animate-ping";
     }
+}
+
+function parseOutletsCSV(text, coordsMap) {
+    const lines = text.split("\n");
+    const defaultLat = 23.609724386;
+    const defaultLng = -109.5943928;
+    const parsed = [];
+
+    for (let i = 1; i < lines.length; i++) {
+        if (!lines[i].trim()) continue;
+        const cols = parseCSVLine(lines[i]);
+        const name = (cols[1] || "").trim();
+        if (!name) continue;
+
+        const rawLoc = (cols[3] || "").trim();
+        let latVal = parseFloat(cols[5]);
+        let lngVal = parseFloat(cols[6]);
+        if (isNaN(latVal) || isNaN(lngVal)) {
+            const mapLoc = findLocation(rawLoc, coordsMap);
+            latVal = mapLoc ? mapLoc.lat : defaultLat;
+            lngVal = mapLoc ? mapLoc.lng : defaultLng;
+        }
+
+        const key = cleanKey(name);
+        const fallback = OUTLET_SCHEDULE_FALLBACK[key] || {};
+        const photoUrl = (cols[4] || "").trim();
+
+        parsed.push({
+            id: `outlet-${cols[0] || i}`,
+            recordType: "outlet",
+            name,
+            zone: (cols[2] || "Outlet").trim(),
+            villa: rawLoc || "Outlet",
+            photo: photoUrl.startsWith("http") ? photoUrl : "https://placehold.co/150x150/0f172a/38bdf8?text=Outlet",
+            lat: latVal,
+            lng: lngVal,
+            schedulePrimary: (cols[7] || "").trim() || fallback.primary || "Pendiente de confirmar horario",
+            scheduleRules: (cols[8] || "").trim() || fallback.rules || "",
+            scheduleNotes: (cols[9] || "").trim() || fallback.notes || "",
+            phone: (cols[10] || "").trim() || "N/A",
+            radioChannel: (cols[11] || "").trim() || "",
+            transport: "No aplica (Outlet)",
+            bellman: (cols[8] || "").trim() || fallback.rules || "Sin notas operativas.",
+            origin: "N/D",
+            opera: "N/D"
+        });
+    }
+    return parsed;
 }
 
 function parseOriginCSV(text) {
@@ -869,16 +975,25 @@ function parseCSV(text, coordsMap) {
             }
 
             const memberName = cols[1];
+            const zoneVal = cols[2] || "Beach & Yacht Club";
+            const isOutletZone = zoneVal.trim().toLowerCase() === 'outlet';
+            const fallback = isOutletZone ? (OUTLET_SCHEDULE_FALLBACK[cleanKey(memberName)] || {}) : {};
+
             membersList.push({
                 id: cols[0] || i,
+                recordType: isOutletZone ? "outlet" : "member",
                 name: memberName,
-                zone: cols[2] || "Beach & Yacht Club",
+                zone: zoneVal,
                 villa: rawVilla || "N/D",
                 photo: cols[4] && cols[4].startsWith('http') ? cols[4] : "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
                 lat: latVal,
                 lng: lngVal,
-                transport: cols[7] || "Sin preferencias especiales de transporte.", 
-                bellman: cols[8] || "Sin notas específicas para bellman.",          
+                schedulePrimary: fallback.primary || "Pendiente de confirmar horario",
+                scheduleRules: fallback.rules || "",
+                scheduleNotes: fallback.notes || "",
+                radioChannel: "",
+                transport: cols[7] || "Sin preferencias especiales de transporte.",
+                bellman: cols[8] || "Sin notas específicas para bellman.",
                 phone: cols[9] || "N/A",
                 origin: originDictionary[cleanKey(memberName)] || "N/D",
                 opera: getOperaId(rawVilla)
@@ -928,8 +1043,8 @@ function buildDynamicFilters(dataList) {
 
 function getButtonClass(zone, currentFilter) {
     const isActive = zone === currentFilter;
-    return isActive 
-        ? "px-3.5 py-1.5 rounded-full font-semibold bg-blue-600 text-white shrink-0 shadow-md shadow-blue-600/20 transition-all cursor-pointer interactive-card" 
+    return isActive
+        ? "px-3.5 py-1.5 rounded-full font-semibold bg-blue-600 text-white shrink-0 shadow-md shadow-blue-600/20 transition-all cursor-pointer interactive-card"
         : "px-3.5 py-1.5 rounded-full font-medium glass-panel text-slate-300 border border-slate-800 shrink-0 shadow-sm transition-all cursor-pointer interactive-card";
 }
 
@@ -992,7 +1107,7 @@ function renderDirectory(list) {
                     <img src="${member.photo}" alt="${member.name}" class="w-11 h-11 rounded-xl object-cover border border-slate-700 shadow-sm">
                     <div>
                         <h3 class="font-bold text-xs text-white">${member.name}</h3>
-                        <p class="text-[10px] text-blue-400 font-mono">Villa: ${member.villa} | ${member.zone}</p>
+                        <p class="text-[10px] text-blue-400 font-mono">${member.recordType === 'outlet' ? 'Outlet' : 'Villa: ' + member.villa} | ${member.zone}</p>
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
@@ -1048,7 +1163,7 @@ function clearSearch() {
 function applyFilters() {
     const searchEl = document.getElementById('searchInput');
     const query = normalizeString(searchEl ? searchEl.value : '');
-    
+
     const filtered = membersList.filter(m => {
         const name = normalizeString(m.name || '');
         const villa = normalizeString(m.villa || '');
@@ -1056,21 +1171,21 @@ function applyFilters() {
         const opera = normalizeString(m.opera || '');
 
         const matchesSearch = !query || name.includes(query) || villa.includes(query) || zone.includes(query) || opera.includes(query);
-        
+
         let matchesZone = true;
         if (activeZoneFilter !== 'all') {
             const memberZoneClean = (m.zone || '').trim().toLowerCase();
             const filterClean = activeZoneFilter.trim().toLowerCase();
             matchesZone = (memberZoneClean === filterClean);
         }
-        
+
         return matchesSearch && matchesZone;
     });
     renderDirectory(filtered);
 }
 
 function focusOnMember(memberId) {
-    const member = membersList.find(m => m.id == memberId);
+    const member = membersList.find(m => String(m.id) === String(memberId));
     if (!member) return;
     closeModal();
     openMapModal(member);
@@ -1103,7 +1218,7 @@ function switchTab(tab) {
     const transView = document.getElementById('view-transport');
     const svgView = document.getElementById('view-map-svg');
     const sectorBar = document.getElementById('sectorBottomBar');
-    
+
     const navDir = document.getElementById('nav-dir');
     const navTrans = document.getElementById('nav-trans');
     const navSvg = document.getElementById('nav-svg');
@@ -1160,7 +1275,10 @@ function updateLeafletMarkers(list) {
 
     list.forEach(member => {
         const marker = L.marker([member.lat, member.lng]).addTo(leafletMap);
-        marker.bindPopup(`<b>${member.name}</b><br>Villa: ${member.villa}<br>Folio Opera: ${member.opera}<br>Origen: ${member.origin}<br>${member.zone}`);
+        const popupHtml = member.recordType === 'outlet'
+            ? `<b>${member.name}</b><br>Outlet · ${member.villa}<br>${member.schedulePrimary}`
+            : `<b>${member.name}</b><br>Villa: ${member.villa}<br>Folio Opera: ${member.opera}<br>Origen: ${member.origin}<br>${member.zone}`;
+        marker.bindPopup(popupHtml);
         marker.on('click', () => openModal(member));
         mapMarkersMap[member.id] = marker;
     });
@@ -1236,7 +1354,6 @@ async function processPDF() {
 
 function parseReservationsReport(text) {
     const items = [];
-    // Partición estricta de bloques por cabecera de aeropuertos para que no se mezclen
     const blocks = text.split(/(?=(?:SJD Airport|FBO Private Airport|CSL Airport|FBO MMSL|FBO MMSD)\s*[-–]?\s*(?:Departure|Arrival)|(?:SJD Airport|FBO Private Airport|CSL Airport|FBO MMSL|FBO MMSD)\s+Arrival)/gi);
 
     blocks.forEach((block, index) => {
@@ -1256,7 +1373,6 @@ function parseReservationsReport(text) {
             resNo = resMatch[1].trim();
         }
 
-        // Extracción estricta y limpia del nombre del bloque actual
         let name = "";
         const playerMatch = block.match(/Player\s*1:\s*[A-Z0-9\-]+\s*[-–]\s*(?:Mr\.|Ms\.|Mrs\.|Dr\.|Ms)?\s*([A-Za-z\s&]+?)(?=\s+(?:Beach|Employee|Guests|SJD|Rate|Reserved|$))/i);
         const nameLabelMatch = block.match(/Name:\s*([A-Za-z\s&,]+?)(?=\s+(?:Number of Guest|Flight|Pick-up|Drop-off|$))/i);
@@ -1368,7 +1484,7 @@ function renderPDFResults() {
     document.getElementById('statTotal').innerText = totalCount;
     document.getElementById('statArrivals').innerText = arrivalCount;
     document.getElementById('statDepartures').innerText = departureCount;
-    
+
     const statCanceled = document.getElementById('statCanceled');
     if (statCanceled) statCanceled.innerText = canceledCount;
 
@@ -1393,7 +1509,7 @@ function renderPDFResults() {
         return true;
     });
 
-    container.innerHTML = filteredItems.length === 0 ? 
+    container.innerHTML = filteredItems.length === 0 ?
         '<p class="text-slate-500 text-xs italic text-center py-12">No hay movimientos activos para este filtro.</p>' : '';
 
     filteredItems.forEach((item, idx) => { container.appendChild(createExecutiveCard(item, idx)); });
@@ -1609,8 +1725,8 @@ function switchSectorTab(tabName) {
     ['general', 'infrastructure', 'access'].forEach(t => {
         const btn = document.getElementById(`tabBtn-${t}`);
         if (btn) {
-            btn.className = (t === tabName) ? 
-                "tab-btn py-2 px-2 font-bold text-blue-400 bg-slate-800 rounded-xl text-center shadow transition" : 
+            btn.className = (t === tabName) ?
+                "tab-btn py-2 px-2 font-bold text-blue-400 bg-slate-800 rounded-xl text-center shadow transition" :
                 "tab-btn py-2 px-2 font-medium text-slate-300 bg-slate-800/40 rounded-xl text-center shadow transition";
         }
     });
@@ -1678,15 +1794,56 @@ function copySectorInfo() {
 function openModal(member) {
     const modal = document.getElementById('detailModal');
     if(!modal) return;
+
+    const isOutlet = member.recordType === 'outlet' || (member.zone || '').trim().toLowerCase() === 'outlet';
+
     document.getElementById('modalImg').src = member.photo;
     document.getElementById('modalName').innerText = member.name;
-    document.getElementById('modalVilla').innerText = "Villa: " + member.villa + " | Origen: " + member.origin;
-    document.getElementById('modalOpera').innerText = member.opera;
     document.getElementById('modalZone').innerText = member.zone;
-    document.getElementById('modalTransport').innerText = member.transport;
-    document.getElementById('modalBellman').innerText = member.bellman;
     document.getElementById('modalPhone').innerText = member.phone;
-    
+
+    const operaBox = document.getElementById('modalOperaBox');
+    const outletBox = document.getElementById('modalOutletScheduleBox');
+    const transportBox = document.getElementById('modalTransportBox');
+    const bellmanBox = document.getElementById('modalBellmanBox');
+
+    if (isOutlet) {
+        document.getElementById('modalVilla').innerText = `Outlet · ${member.villa || member.zone}`;
+        if (operaBox) operaBox.classList.add('hidden');
+        if (transportBox) transportBox.classList.add('hidden');
+        if (bellmanBox) bellmanBox.classList.add('hidden');
+
+        if (outletBox) {
+            outletBox.classList.remove('hidden');
+            outletBox.classList.add('flex');
+            document.getElementById('modalOutletPrimary').innerText = member.schedulePrimary || "Pendiente de confirmar horario";
+            document.getElementById('modalOutletRules').innerText = member.scheduleRules || "";
+            document.getElementById('modalOutletNotes').innerText = member.scheduleNotes || "";
+
+            const radioEl = document.getElementById('modalOutletRadio');
+            if (radioEl) {
+                if (member.radioChannel) {
+                    radioEl.textContent = member.radioChannel;
+                    radioEl.classList.remove('hidden');
+                } else {
+                    radioEl.classList.add('hidden');
+                }
+            }
+        }
+    } else {
+        document.getElementById('modalVilla').innerText = `Villa: ${member.villa} | Origen: ${member.origin}`;
+        if (operaBox) operaBox.classList.remove('hidden');
+        if (transportBox) transportBox.classList.remove('hidden');
+        if (bellmanBox) bellmanBox.classList.remove('hidden');
+        if (outletBox) {
+            outletBox.classList.add('hidden');
+            outletBox.classList.remove('flex');
+        }
+        document.getElementById('modalOpera').innerText = member.opera;
+        document.getElementById('modalTransport').innerText = member.transport;
+        document.getElementById('modalBellman').innerText = member.bellman;
+    }
+
     document.getElementById('goToMapBtn').onclick = () => focusOnMember(member.id);
     document.getElementById('goToGpsBtn').onclick = () => window.open(`https://www.google.com/maps/search/?api=1&query=${member.lat},${member.lng}`, '_blank');
     modal.classList.remove('hidden');
@@ -1698,7 +1855,26 @@ function closeModal() {
 }
 
 function copyResidentDetails() {
-    const reportText = `[COSTA PALMAS — OPERACIÓN]\nResidente: ${document.getElementById('modalName').innerText}\n${document.getElementById('modalVilla').innerText} | Folio Opera: ${document.getElementById('modalOpera').innerText}\nTransporte: ${document.getElementById('modalTransport').innerText}\nNotas Bellman: ${document.getElementById('modalBellman').innerText}\nTel: ${document.getElementById('modalPhone').innerText}`;
+    const outletBox = document.getElementById('modalOutletScheduleBox');
+    const isOutletOpen = outletBox && !outletBox.classList.contains('hidden');
+
+    let reportText = "";
+    if (isOutletOpen) {
+        const radio = document.getElementById('modalOutletRadio').textContent.trim();
+        reportText = [
+            `[COSTA PALMAS — OUTLET]`,
+            `Lugar: ${document.getElementById('modalName').innerText}`,
+            `Zona: ${document.getElementById('modalZone').innerText}`,
+            `Horario: ${document.getElementById('modalOutletPrimary').innerText}`,
+            document.getElementById('modalOutletRules').innerText ? `Detalles: ${document.getElementById('modalOutletRules').innerText}` : "",
+            document.getElementById('modalOutletNotes').innerText ? `Notas: ${document.getElementById('modalOutletNotes').innerText}` : "",
+            radio ? `Radio: ${radio}` : "",
+            `Tel: ${document.getElementById('modalPhone').innerText}`
+        ].filter(Boolean).join("\n");
+    } else {
+        reportText = `[COSTA PALMAS — OPERACIÓN]\nResidente: ${document.getElementById('modalName').innerText}\n${document.getElementById('modalVilla').innerText} | Folio Opera: ${document.getElementById('modalOpera').innerText}\nTransporte: ${document.getElementById('modalTransport').innerText}\nNotas Bellman: ${document.getElementById('modalBellman').innerText}\nTel: ${document.getElementById('modalPhone').innerText}`;
+    }
+
     navigator.clipboard.writeText(reportText).then(() => showToast("¡Datos copiados para WhatsApp!"));
 }
 
